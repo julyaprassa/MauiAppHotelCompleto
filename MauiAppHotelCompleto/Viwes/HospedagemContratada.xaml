@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotelCompleto.Viwes.HospedagemContratada"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#540807">
+    
+    <VerticalStackLayout VerticalOptions="CenterAndExpand">
+        <Label Text="{Binding QuartoSelecionado.Descricao}"
+               FontFamily="Outfit"
+               TextColor="#ffffff"
+               FontSize="50"
+               FontAttributes="Bold"
+               HorizontalTextAlignment="Center"
+               />
+
+        <Frame Margin="10">
+
+            <StackLayout Orientation="Horizontal">
+                <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
+                    <Label Text="Adultos:  "/>
+                    <Label Text="{Binding QtdAdultos}" 
+            TextColor="#b8b8b8"/>
+                </HorizontalStackLayout>
+  
+                <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
+                    <Label Text="Crianças:  "/>
+                    <Label Text="{Binding QtdCriancas}" 
+                       TextColor="#b8b8b8"/>
+                </HorizontalStackLayout>
+                        </StackLayout>
+        </Frame>
+        <Frame Margin="10">
+            <Grid ColumnDefinitions="*, *, *"
+            RowDefinitions="Auto, Auto">
+                <Label Grid.Row="0" Grid.Column="0" Text="Check-in: "/>
+                
+                <Label Grid.Row="0" Grid.Column="1" Text="Check-out: "/>
+                
+                <Label Grid.Row="0" Grid.Column="2" Text="Estadia: "/>
+
+                <Label Grid.Row="1" Grid.Column="0" Text="{Binding DataCheckIn, StringFormat='{}{0:dd/MM/yyyy}'}"
+                       TextColor="#b8b8b8"/>
+                
+                <Label Grid.Row="1" Grid.Column="1" Text="{Binding DataCheckOut, StringFormat='{}{0:dd/MM/yyyy}'}"
+                       TextColor="#b8b8b8"/>
+                
+                <Label Grid.Row="1" Grid.Column="2" Text="{Binding Estadia}"
+                       TextColor="#b8b8b8"/>
+
+            </Grid>
+        </Frame>
+
+        <Frame Margin="10">
+            <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
+                <Label Text="Valor Total:  "/>
+                <Label Text="{Binding ValorTotal, StringFormat='{}{0:c}'}"
+                       TextColor="#b8b8b8"/>
+            </HorizontalStackLayout>
+        </Frame>
+
+        <Button Text="Voltar" Clicked="Button_Clicked"
+                BackgroundColor="#ffffff"
+                TextColor="#540807"
+                FontAttributes="Bold"
+                CornerRadius="25"
+                Margin="0,10,0,0"
+                WidthRequest="250"
+                HeightRequest="50"
+                />
+
+
+    </VerticalStackLayout>
+</ContentPage>

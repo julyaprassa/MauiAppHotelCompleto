@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotelCompleto.Viwes.Sobre"
+             Title="Sobre"
+             BackgroundColor="#540807">
+
+    <VerticalStackLayout
+        Padding="25"
+        Spacing="20"
+        VerticalOptions="Center">
+
+        <Label Text="Aplicativo Hotel" 
+               FontSize="30" 
+               FontFamily="Outfit"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="#ffffff"/>
+
+        <Label Text="Desenvolvido por Anna Julya Rodrigues Praça"
+               FontSize="20"
+               FontFamily="Outfit"
+               TextColor="#b8b8b8"
+               HorizontalOptions="Center" />
+
+        <Label Text="Ano de desenvolvimento: 2025"
+               FontSize="20"
+               FontFamily="Outfit"
+               TextColor="#b8b8b8"
+               HorizontalOptions="Center" />
+
+        <Button Text="Voltar" 
+                Clicked="OnVoltarClicked"
+                BackgroundColor="#ffffff"
+                FontAttributes="Bold"
+                TextColor="#540807"
+                CornerRadius="25"
+                WidthRequest="250"
+                HeightRequest="50"
+                Margin="20,40,20,0"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>

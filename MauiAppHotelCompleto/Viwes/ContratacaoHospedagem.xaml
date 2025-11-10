@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotelCompleto.Viwes.ContratacaoHospedagem"
+             Title="ContratacaoHospedagem"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#540807">
+<VerticalStackLayout VerticalOptions="CenterAndExpand"
+                         Padding="10">
+    <Label 
+            Text="Cálculo da Diária"
+           FontFamily="Outfit"
+        FontAttributes="Bold"
+            FontSize="35"
+            TextColor="#ffffff"/>
+
+    <Frame Padding="10">
+        <VerticalStackLayout>
+            <Grid RowDefinitions="auto, auto"
+                      ColumnDefinitions="*, *, 2*">
+
+                <Label Grid.Row="0" Grid.Column="0"
+                           Text="Adultos:" />
+
+                <Label Grid.Row="0" Grid.Column="1"
+                           TextColor="#ffffff" 
+                           Text="{Binding Value}" 
+                           BindingContext="{x:Reference stp_adultos}"
+                           />
+
+                <Stepper Grid.Row="0" Grid.Column="2"
+                             x:Name="stp_adultos"
+                             Minimum="0"
+                             Maximum="10"
+                             Increment="1"/>
+
+                <Label Grid.Row="1" Grid.Column="0"
+                            Text="Crianças:" />
+
+                <Label Grid.Row="1" Grid.Column="1"
+                        TextColor="#ffffff"
+                        Text="{Binding Value}" 
+                        BindingContext="{x:Reference stp_criancas}"
+                        />
+
+                <Stepper Grid.Row="1" Grid.Column="2"
+                          x:Name="stp_criancas"
+                          Minimum="0"
+                          Maximum="10"
+                          Increment="1"/>
+
+            </Grid>
+
+                <Frame Padding="10"
+                    Margin="10">
+                    <VerticalStackLayout>
+
+                        <Label Text="Escolha a sua Suíte" 
+                   FontSize="15"
+                   FontFamily="Outfit"
+                   FontAttributes="Bold"/>
+
+                        <Picker x:Name="pck_quarto"
+                        Title="Selecione sua Acomodação"
+                    ItemDisplayBinding="{Binding Descricao}"/>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Padding="10"
+                       Margin="10">
+                        
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Período de Estadia"
+                        FontSize="15"
+                               FontFamily="Outfit"
+                               FontAttributes="Bold"/>
+
+                        <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
+                        <Label Text="Check-in:" />
+                        <DatePicker x:Name="dtpck_checkin"
+                                    DateSelected="dtpck_checkin_DateSelected"
+                                        Format="dd/MM/yyyy"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout HorizontalOptions="CenterAndExpand">
+                        <Label Text="Check-out:" />
+                        <DatePicker x:Name="dtpck_checkout"
+                 Format="dd/MM/yyyy"/>
+                    </HorizontalStackLayout>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+            <Button Text="Avançar" 
+                    BackgroundColor="#ffffff"
+                    TextColor="#540807"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    Margin="0,10,0,0"
+                    WidthRequest="250"
+                    HeightRequest="50"
+                    Clicked="Button_Clicked"/>
+            
+            <Button Text="Sobre"
+                    BackgroundColor="#ffffff"
+                    TextColor="#540807"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    Margin="0,10,0,0"
+                    WidthRequest="250"
+                    HeightRequest="50"
+                    Clicked="OnSobreClicked"/>
+
+
+        </VerticalStackLayout>
+    </Frame>
+
+</VerticalStackLayout>
+</ContentPage>
